@@ -1,10 +1,21 @@
 import unittest
 
 
-from jacobsjsonschema.draft4 import Validator
+from jacobsjsonschema.draft4 import JsonSchemaValidationError, Validator
 
 
 class TestValidate(unittest.TestCase):
+
+    def test_integer_error_includes_value(self):
+        validator = Validator({"type": "integer"})
+        with self.assertRaises(JsonSchemaValidationError) as error:
+            validator.validate(1.5)
+        self.assertEqual(str(error.exception), "The value '1.5' is not an integer")
+
+    def test_lazy_integer_error_includes_value(self):
+        validator = Validator({"type": "integer"}, lazy_error_reporting=True)
+        self.assertFalse(validator.validate(True))
+        self.assertEqual(validator.get_errors(), ["The value 'True' is not an integer"])
 
     def test_draft4(self):
         data = {
