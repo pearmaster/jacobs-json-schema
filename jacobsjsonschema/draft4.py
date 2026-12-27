@@ -172,7 +172,7 @@ class Validator(object):
     def _validate_type_integer(self, data: JsonTypes, schema_type) -> bool:
         if isinstance(data, bool) or not isinstance(data, int):
             return self._report_validation_error(
-                "The value '{}' is not an integer", data, schema_type
+                "The value '{}' is not an integer".format(data), data, schema_type
             )
         return True
 
